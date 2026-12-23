@@ -4,11 +4,27 @@ import { SummarySection } from "./SummarySection";
 import { CurrencyInput } from "./ui/CurrencyInput";
 import { RadioInput } from "./ui/RadioInput";
 import { RangeInput } from "./ui/RangeInput";
+import { useState } from "react";
 
 export const ApyCalculatorContainer = () => {
 
-  function handleFormChange(){
+  const [formData, setFormData] = useState({
+    initialDeposit: 0,
+    monthlyContribution: 0,
+    apy: 3.0,
+    savingsTimePeriod: 3,
+    compoundFrequency: "daily"
+  });
 
+  function handleFormChange(e: React.ChangeEvent<HTMLFormElement>){
+    const data = new FormData(e.currentTarget);
+    setFormData({
+      initialDeposit: Number(data.get("initialDeposit") ?? 0),
+      monthlyContribution: Number(data.get("monthlyContribution") ?? 0),
+      apy: Number(data.get("apy") ?? 3.0),
+      savingsTimePeriod: Number(data.get("savingsTimePeriod") ?? 3),
+      compoundFrequency: String(data.get("compoundFrequency") ?? "daily")
+    })
   }
 
   return (
@@ -24,13 +40,13 @@ export const ApyCalculatorContainer = () => {
             <CurrencyInput
               id="currencyInput"
               description="The amount you start with (principal)"
-              name="initialdeposit"
+              name="initialDeposit"
               label="Initial Deposit"
             />
             <CurrencyInput
               id="monthlyContributionInput"
               description="Amount you add every month"
-              name="monthlycontribution"
+              name="monthlyContribution"
               label="Monthly Contribution"
             />
             <RangeInput
@@ -40,7 +56,7 @@ export const ApyCalculatorContainer = () => {
               max="10"
               minLabel="1%"
               maxLabel="10%"
-              name="apyInput"
+              name="apy"
               step="0.1"
               defaultValue="3.0"
               unit="%"
@@ -53,7 +69,7 @@ export const ApyCalculatorContainer = () => {
               max="10"
               minLabel="1 year"
               maxLabel="10 years"
-              name="savingsTimePeriodInput"
+              name="savingsTimePeriod"
               step="1"
               defaultValue="3"
               unit="years"
