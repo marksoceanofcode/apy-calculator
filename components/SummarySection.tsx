@@ -1,11 +1,14 @@
 interface SummarySectionProps {
     id: string;
+    formData: any;
     futureBalance?: number;
 }
 
-export const SummarySection = (({id, futureBalance = 0.00}: SummarySectionProps) => {
+export const SummarySection = (({id, formData, futureBalance = 0.00}: SummarySectionProps) => {
     const ulItemLeftClasses = "font-semibold";
     const ulItemRightClasses = "float-right";
+
+    const totalContributions = formData.monthlyContribution * formData.savingsTimePeriod;
 
     return (
         <div className="flex flex-col gap-y-3">
@@ -23,10 +26,10 @@ export const SummarySection = (({id, futureBalance = 0.00}: SummarySectionProps)
                     <span className={ulItemLeftClasses}>Interest Earned</span> <span className={ulItemRightClasses}>$0.00</span>
                 </li>
                 <li>
-                    <span className={ulItemLeftClasses}>Total Contributions</span> <span className={ulItemRightClasses}>$0.00</span>
+                    <span className={ulItemLeftClasses}>Total Contributions</span> <span className={ulItemRightClasses}>${totalContributions}</span>
                 </li>
                 <li>
-                    <span className={ulItemLeftClasses}>Initial Deposit</span> <span className={ulItemRightClasses}>$0.00</span>
+                    <span className={ulItemLeftClasses}>Initial Deposit</span> <span className={ulItemRightClasses}>${formData.initialDeposit}</span>
                 </li>
             </ul>
 

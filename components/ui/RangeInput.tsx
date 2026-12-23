@@ -79,14 +79,20 @@ export const RangeInput = ({
   const progress =
     maxNum > minNum ? ((clampedValue - minNum) / (maxNum - minNum)) * 100 : 0;
 
+  const allowDecimals = !step || step.includes(".");
+  const numericPattern = allowDecimals ? /^\d*\.?\d*$/ : /^\d*$/;
+
   const handleRangeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setValue(formatWithStep(e.target.value));
     onChange?.(e);
   };
 
   const handleTextChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setValue(e.target.value);
-    onChange?.(e);
+    const nextValue = e.target.value;
+    if (numericPattern.test(nextValue)) {
+      setValue(nextValue);
+      onChange?.(e);
+    }
   };
 
   const handleTextBlur = () => {
@@ -123,8 +129,8 @@ export const RangeInput = ({
                 ? { paddingRight: `calc(${unit.length * 0.85}ch + 16px)` }
                 : { paddingRight: "12px" }
             }
-            inputMode="decimal"
-            pattern="^[0-9]+(?:\.[0-9]+)?$"
+            inputMode={allowDecimals ? "decimal" : "numeric"}
+            pattern={allowDecimals ? "^[0-9]+(?:\\.[0-9]+)?$" : "^[0-9]+$"}
             type="text"
             value={value}
             onChange={handleTextChange}

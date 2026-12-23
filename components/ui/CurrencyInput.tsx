@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 interface CurrencyInputProps {
@@ -6,7 +9,11 @@ interface CurrencyInputProps {
   name: string;
   containerClasses?: string;
   description?: string;
+  defaultValue?: string;
+  onChange?: React.ChangeEventHandler<HTMLInputElement>;
 }
+
+const CURRENCY_INPUT_REGEX = /^\d*\.?\d*$/;
 
 export const CurrencyInput = ({
   id,
@@ -14,9 +21,19 @@ export const CurrencyInput = ({
   name,
   containerClasses,
   description,
+  defaultValue = "",
+  onChange,
 }: CurrencyInputProps) => {
+  const [value, setValue] = useState(defaultValue);
   const containerClass = twMerge("mb-4", containerClasses);
-  const currenyPattern = "^[0-9]+(?:\.[0-9]+)?$"; // Regex: /^[0-9]+(?:\.[0-9]+)?$/
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const nextValue = e.target.value;
+    if (CURRENCY_INPUT_REGEX.test(nextValue)) {
+      setValue(nextValue);
+      onChange?.(e);
+    }
+  };
 
   return (
     <div className={containerClass}>
@@ -35,6 +52,8 @@ export const CurrencyInput = ({
           pattern="^[0-9]+(?:\.[0-9]+)?$"
           placeholder="0"
           type="text"
+          value={value}
+          onChange={handleChange}
         />
       </div>
       {description ? (
